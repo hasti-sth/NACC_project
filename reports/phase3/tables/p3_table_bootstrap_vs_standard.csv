@@ -1,0 +1,8 @@
+id,quantity,estimate,standard method,std lo,std hi,boot SE,percentile lo,percentile hi,BCa lo,BCa hi,unit of resampling,width ratio (bootstrap percentile / standard)
+B1,Mean TRAILB (s),102.3371,t interval,97.9238,106.7504,2.2286,97.9885,106.7757,98.1563,106.8543,participant,0.9955
+B2,Median TRAILB (s),82.0,distribution-free (binomial) interval,79.0,86.0,1.6418,79.0,86.0,,,participant,1.0
+B3,Mean TRAILB difference alone - spouse/partner (s),-0.7134,Welch interval,-10.9744,9.5477,5.1751,-10.9084,9.5998,-10.2802,10.0522,participant,0.9993
+B4,Median TRAILB difference alone - spouse/partner (s),6.0,none simple,,,4.1225,-3.0,14.0,-2.0,15.0,participant,
+C5a,"Spearman correlation, thickness vs TRAILB",-0.0987,Fisher z (Bonett-Wright variance),-0.1689,-0.0274,0.0357,-0.1685,-0.0276,,,participant,0.9957
+C5b,P(slow | thin) - P(slow | not thin),0.0904,Newcombe-Wilson interval,0.0191,0.1664,0.0378,0.0177,0.1655,,,participant,1.0033
+C5c,"Mean thickness, normal cognition - impaired (mm)",0.0372,Welch interval,0.0176,0.0568,0.01,0.0184,0.0576,,,participant,1.0008

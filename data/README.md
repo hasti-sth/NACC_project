@@ -1,7 +1,7 @@
 # Data
 
 **Source:** NACC (National Alzheimer's Coordinating Center), https://www.naccdata.org/about-nacc-data/
-The files are a pre-defined subset prepared by the teaching team for Track C. They are **not stored in this repository** (raw data, access terms). Date received: ____ (fill in).
+The files are a pre-defined subset prepared by the teaching team for Track C. They are **not stored in this repository** (raw data, access terms). Date receive on  on 10 October 2026
 
 | File | Content | Rows x columns |
 |---|---|---|

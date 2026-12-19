@@ -1,0 +1,412 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\IfFileExists{cmap.sty}{\usepackage{cmap}}{}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{hdr}{HTML}{DDE6F2}
+\definecolor{navy}{HTML}{1F3A5F}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\sloppy
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{gray}Phase 2 report -- NACC Track C}
+\fancyfoot[R]{\footnotesize\color{gray}Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+\begin{center}{\LARGE\bfseries Phase 2 Report: Probability and Probability Distributions}\end{center}
+
+\textbf{Living situation, executive function and frontal cortical thickness in older adults: probability analysis of an NACC subset (UDS + MRI)}
+
+Statistics Project, Fall 1405 (2026) $\vert$ Track C (NACC, MRI + UDS) $\vert$ Phase 2 $\vert$ Hasti Mirshamsi, student ID 403100281
+
+\textbf{Aim.} Phase 1 described the data. In this phase we translate the project question (is living situation \texttt{NACCLIVS} associated with executive function \texttt{TRAILB} and with frontal cortical thickness?) into the language of probability: events, marginal, joint and conditional probabilities, independence, the binomial and normal models, expectation and variance, covariance, and Bayes' theorem. Everything is \textbf{descriptive}: probabilities are relative frequencies in this sample, no hypothesis tests or confidence intervals are used (Phase 3), and nothing is interpreted causally.
+
+\section*{1. Data, sample and independence of observations (C.5)}
+
+We use the linked UDS and MRI files of Phase 1 (1,237 participants, one record per participant, no duplicate \texttt{NACCID}) and the pre-declared analytic sample A: participants aged 65 or older with a valid living situation (\texttt{NACCLIVS} 1-4). \texttt{TRAILB} is the observed time (whole seconds, 1-300 s); special codes (995-998) and non-integer values (suspected imputation) are treated as unavailable, as decided in Phase 1. \texttt{FRONTAL\_\allowbreak{}THK} is the mean of the six frontal thickness values (caudal middle frontal, rostral middle frontal and superior frontal, left and right; mm). \textbf{Index observation rule (C.5):} every participant has exactly one record in both files, so all quantities below use one independent observation per participant. Which visit this record represents, and the time gap between the UDS and MRI data, remain open questions for the teaching team.
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{8.50cm}|>{\raggedright\arraybackslash}p{2.00cm}|}
+\hline
+\rowcolor{hdr}\textbf{step} & \textbf{n} \\ \hline
+Linked participants (UDS + MRI) & 1237 \\ \hline
+Age $\geq$ 65 & 864 \\ \hline
+Sample A: valid NACCLIVS in 1-4 & 861 \\ \hline
+  A with observed TRAILB & 798 \\ \hline
+  A with frontal thickness & 861 \\ \hline
+  A with both TRAILB and thickness & 798 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 1. Participants available for the Phase 2 analyses.}}
+\end{table}
+
+\section*{2. Events and random variables (task 1)}
+
+The events are statements about one participant. The thresholds for \textit{slow} and \textit{thin} are quartiles of the whole sample A, computed without looking at any group, so the events are not tailored to a result.
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{1.80cm}|>{\raggedright\arraybackslash}p{6.00cm}|>{\raggedright\arraybackslash}p{2.20cm}|>{\raggedright\arraybackslash}p{1.70cm}|>{\raggedright\arraybackslash}p{1.60cm}|>{\raggedright\arraybackslash}p{1.80cm}|}
+\hline
+\rowcolor{hdr}\textbf{event} & \textbf{definition} & \textbf{threshold} & \textbf{n defined} & \textbf{n event} & \textbf{P(event)} \\ \hline
+alone & NACCLIVS = 1 & - & 861 & 195 & 0.226 \\ \hline
+spouse & NACCLIVS = 2 & - & 861 & 574 & 0.667 \\ \hline
+slow & TRAILB $>$ Q3 of observed TRAILB in A & 113.75 s & 798 & 200 & 0.251 \\ \hline
+thin & FRONTAL\_\allowbreak{}THK $<$ Q1 of FRONTAL\_\allowbreak{}THK in A & 2.315 mm & 861 & 214 & 0.249 \\ \hline
+impaired & NACCUDSD != 1 (not normal cognition) & - & 861 & 297 & 0.345 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 2. Events used in Phase 2. Slow means worse (longer) TRAILB time.}}
+\end{table}
+
+Every event is observed in the stated number of participants: for example 200 of 798 participants with an observed TRAILB are slow (P = 0.251). The random variables are \textbf{X = TRAILB} (seconds, quantitative, right-skewed, capped at 300 s) and \textbf{Y = frontal cortical thickness} (mm, quantitative, approximately symmetric). By construction P(slow) and P(thin) are about 25\%; the other probabilities are real features of the data.
+
+\section*{3. Marginal and joint probabilities (task 2)}
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.00cm}|>{\raggedright\arraybackslash}p{2.20cm}|>{\raggedright\arraybackslash}p{2.20cm}|>{\raggedright\arraybackslash}p{2.20cm}|}
+\hline
+\rowcolor{hdr}\textbf{} & \textbf{not slow} & \textbf{slow} & \textbf{Total} \\ \hline
+not alone & 454 & 159 & 613 \\ \hline
+alone & 144 & 41 & 185 \\ \hline
+Total & 598 & 200 & 798 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 3. Living alone by slow TRAILB: counts (n = 798 participants with an observed TRAILB).}}
+\end{table}
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.00cm}|>{\raggedright\arraybackslash}p{2.20cm}|>{\raggedright\arraybackslash}p{2.20cm}|>{\raggedright\arraybackslash}p{2.20cm}|}
+\hline
+\rowcolor{hdr}\textbf{} & \textbf{not slow} & \textbf{slow} & \textbf{P(row)} \\ \hline
+not alone & 0.569 & 0.199 & 0.768 \\ \hline
+alone & 0.18 & 0.051 & 0.232 \\ \hline
+P(col) & 0.749 & 0.251 & 1 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 4. Joint probabilities (inner cells) and marginal probabilities (last row and column).}}
+\end{table}
+
+Among the 798 participants with an observed \texttt{TRAILB}, 23.2\% live alone and 25.1\% are slow; 5.1\% (41 people) are both. If living alone and being slow were independent we would expect 0.232 x 0.251 = 5.8\% to be both, so the observed joint probability is slightly lower than the independence value.
+
+\section*{4. Conditional probabilities (task 3 and C.1)}
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{1.60cm}|>{\raggedright\arraybackslash}p{4.20cm}|>{\raggedright\arraybackslash}p{1.50cm}|>{\raggedright\arraybackslash}p{2.00cm}|>{\raggedright\arraybackslash}p{2.20cm}|>{\raggedright\arraybackslash}p{1.70cm}|>{\raggedright\arraybackslash}p{1.80cm}|}
+\hline
+\rowcolor{hdr}\textbf{event} & \textbf{given} & \textbf{n given} & \textbf{n event \& given} & \textbf{P(event $\vert$ given)} & \textbf{P(event)} & \textbf{difference} \\ \hline
+slow & living: Alone & 185 & 41 & 0.222 & 0.251 & -0.029 \\ \hline
+slow & living: Spouse/partner & 529 & 126 & 0.238 & 0.251 & -0.012 \\ \hline
+slow & living: Relative/friend & 50 & 22 & 0.44 & 0.251 & 0.189 \\ \hline
+slow & living: Group & 34 & 11 & 0.324 & 0.251 & 0.073 \\ \hline
+slow & not alone & 613 & 159 & 0.259 & 0.251 & 0.009 \\ \hline
+impaired & thin frontal cortex & 214 & 87 & 0.406 & 0.345 & 0.062 \\ \hline
+impaired & not thin frontal cortex & 647 & 210 & 0.325 & 0.345 & -0.02 \\ \hline
+slow & thin frontal cortex & 191 & 61 & 0.319 & 0.251 & 0.069 \\ \hline
+slow & not thin frontal cortex & 607 & 139 & 0.229 & 0.251 & -0.022 \\ \hline
+thin & alone & 195 & 50 & 0.256 & 0.248 & 0.008 \\ \hline
+thin & spouse/partner & 574 & 146 & 0.254 & 0.248 & 0.006 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 5. Conditional probabilities. The cognitive-status event is conditioned on an MRI-defined group (C.1), and a UDS event on an MRI event (C.3).}}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=10.5cm]{../../figures/p2_fig1_slow_by_living.png}\par\smallskip
+{\small\textit{Figure 1. Probability of a slow TRAILB by living situation (dashed line: overall probability).}}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=10.5cm]{../../figures/p2_fig2_conditional_by_thin.png}\par\smallskip
+{\small\textit{Figure 2. Probability of impairment and of a slow TRAILB for participants with and without a thin frontal cortex.}}
+\end{figure}
+
+\textbf{Executive function by living situation.} A slow TRAILB is somewhat less frequent among people living alone (22.2\%) or with a spouse/partner (23.8\%) than overall (25.1\%), and more frequent among those living with a relative/friend (44.0\%, n = 50) or in a group (32.4\%, n = 34); the last two groups are small, so these probabilities are imprecise.
+
+\textbf{Cognitive status given an MRI group (C.1).} P(impaired $\vert$ thin frontal cortex) = 40.7\% against 32.5\% when the cortex is not thin (overall 34.5\%). Conditioning on a thin cortex raises the probability of impairment by about 6 percentage points relative to the overall value (an 8-point gap between the two groups).
+
+\textbf{Two modalities (C.3).} The UDS event \textit{slow} and the MRI event \textit{thin} are both defined for 798 participants: P(thin) = 0.239, P(slow) = 0.251, P(thin and slow) = 0.076 (61 people), and P(slow $\vert$ thin) = 31.9\% against 22.9\% when not thin. Equivalently P(thin $\vert$ slow) = 61/200 = 30.5\% against P(thin) = 23.9\%.
+
+\textbf{MRI event given living situation.} P(thin $\vert$ alone) = 25.6\% and P(thin $\vert$ spouse/partner) = 25.4\% are close to the overall 24.9\%, so living situation hardly changes the probability of a thin cortex. These are descriptive conditional probabilities, not causal effects.
+
+\section*{5. Independence (task 4)}
+
+Events A and B are independent if P(A and B) = P(A) P(B), equivalently P(B $\vert$ A) = P(B). We compare the two sides; a ratio near 1 is compatible with independence. No formal test is used in this phase.
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{1.23cm}|>{\raggedright\arraybackslash}p{1.42cm}|>{\raggedright\arraybackslash}p{0.85cm}|>{\raggedright\arraybackslash}p{1.23cm}|>{\raggedright\arraybackslash}p{1.23cm}|>{\raggedright\arraybackslash}p{1.61cm}|>{\raggedright\arraybackslash}p{1.61cm}|>{\raggedright\arraybackslash}p{1.23cm}|>{\raggedright\arraybackslash}p{1.42cm}|>{\raggedright\arraybackslash}p{1.61cm}|>{\raggedright\arraybackslash}p{1.70cm}|}
+\hline
+\rowcolor{hdr}\textbf{A} & \textbf{B} & \textbf{n} & \textbf{P(A)} & \textbf{P(B)} & \textbf{P(A and B)} & \textbf{P(A)P(B)} & \textbf{ratio} & \textbf{P(B$\vert$A)} & \textbf{P(B$\vert$not A)} & \textbf{P(B$\vert$A)-P(B)} \\ \hline
+alone & slow & 798 & 0.232 & 0.251 & 0.051 & 0.058 & 0.884 & 0.222 & 0.259 & -0.029 \\ \hline
+thin & slow & 798 & 0.239 & 0.251 & 0.076 & 0.06 & 1.274 & 0.319 & 0.229 & 0.069 \\ \hline
+thin & impaired & 861 & 0.249 & 0.345 & 0.101 & 0.086 & 1.179 & 0.407 & 0.325 & 0.062 \\ \hline
+alone & thin & 861 & 0.226 & 0.249 & 0.058 & 0.056 & 1.032 & 0.256 & 0.246 & 0.008 \\ \hline
+alone & impaired & 861 & 0.226 & 0.345 & 0.048 & 0.078 & 0.61 & 0.21 & 0.384 & -0.135 \\ \hline
+slow & impaired & 798 & 0.251 & 0.316 & 0.152 & 0.079 & 1.916 & 0.605 & 0.219 & 0.289 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 6. Independence check for six pairs of events (ratio = P(A and B) / (P(A) P(B))).}}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=12.5cm]{../../figures/p2_fig3_independence.png}\par\smallskip
+{\small\textit{Figure 3. Observed joint probability compared with the product of the marginal probabilities.}}
+\end{figure}
+
+The ratio is 0.88 for alone-slow and 1.03 for alone-thin, compatible with independence. It is 1.27 for thin-slow and 1.18 for thin-impaired, a mild positive dependence. It is 0.61 for alone-impaired: people who live alone are less often impaired, probably because volunteers living alone have to be able to manage, so this reflects selection of the sample and is not a protective effect. It is 1.92 for slow-impaired, a strong dependence as expected because a slow TRAILB is itself a sign of impairment. With 798-861 participants, departures of 10-20\% from 1 can arise by chance, and the sample is not random, so no formal conclusion is drawn here.
+
+\section*{6. Discrete distribution and the binomial model (task 5)}
+
+\textbf{Count.} X = number of slow participants among those who live alone (and have an observed TRAILB). A Binomial(n, p) model needs a fixed number of trials, a binary outcome, independent trials and the same p for each trial. We take p = overall P(slow) = 0.251 as the reference probability.
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{7.00cm}|>{\raggedright\arraybackslash}p{3.00cm}|}
+\hline
+\rowcolor{hdr}\textbf{quantity} & \textbf{value} \\ \hline
+n (alone, TRAILB observed) & 185 \\ \hline
+p = overall P(slow) & 0.251 \\ \hline
+observed count k & 41 \\ \hline
+E[X] = n p & 46.37 \\ \hline
+SD[X] & 5.89 \\ \hline
+z = (k - np)/SD & -0.91 \\ \hline
+P(X $\leq$ k) & 0.206 \\ \hline
+P(X $\geq$ k) & 0.84 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 7. Observed count of slow participants among those living alone compared with Binomial(185, 0.251).}}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=11.5cm]{../../figures/p2_fig4_binomial_pmf.png}\par\smallskip
+{\small\textit{Figure 4. Binomial probability mass function with the observed count (red line).}}
+\end{figure}
+
+Binomial(185, 0.251) predicts E[X] = 46.4 with SD 5.9; the observed count is 41 (z = -0.91, P(X $\leq$ 41) = 0.21), so the count is compatible with the binomial prediction.
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{1.20cm}|>{\raggedright\arraybackslash}p{1.40cm}|>{\raggedright\arraybackslash}p{1.80cm}|>{\raggedright\arraybackslash}p{1.60cm}|>{\raggedright\arraybackslash}p{1.80cm}|>{\raggedright\arraybackslash}p{2.00cm}|>{\raggedright\arraybackslash}p{2.40cm}|>{\raggedright\arraybackslash}p{2.50cm}|}
+\hline
+\rowcolor{hdr}\textbf{n} & \textbf{reps} & \textbf{sim. mean} & \textbf{n p} & \textbf{sim. var.} & \textbf{n p (1-p)} & \textbf{hypergeom. var.} & \textbf{factor (N-n)/(N-1)} \\ \hline
+20 & 5000 & 5.079 & 5.013 & 3.585 & 3.756 & 3.667 & 0.976 \\ \hline
+50 & 5000 & 12.568 & 12.531 & 9.069 & 9.391 & 8.813 & 0.939 \\ \hline
+185 & 5000 & 46.479 & 46.366 & 26.957 & 34.745 & 26.724 & 0.769 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 8. 5,000 random subsets (without replacement, seed 1405) of size n drawn from the 798 participants: mean and variance of the number of slow participants.}}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=11.5cm]{../../figures/p2_fig5_binomial_simulation.png}\par\smallskip
+{\small\textit{Figure 5. Distribution of the number of slow participants in random subsets of size 50, with the binomial model.}}
+\end{figure}
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.00cm}|>{\raggedright\arraybackslash}p{4.00cm}|>{\raggedright\arraybackslash}p{2.00cm}|>{\raggedright\arraybackslash}p{2.50cm}|}
+\hline
+\rowcolor{hdr}\textbf{variable} & \textbf{level} & \textbf{n} & \textbf{p\_\allowbreak{}slow} \\ \hline
+status & impaired & 252 & 0.48 \\ \hline
+status & normal cognition & 546 & 0.145 \\ \hline
+age\_\allowbreak{}group & 65-74 & 549 & 0.186 \\ \hline
+age\_\allowbreak{}group & 75+ & 249 & 0.394 \\ \hline
+sex & Female & 454 & 0.247 \\ \hline
+sex & Male & 344 & 0.256 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 9. Probability of a slow TRAILB by cognitive status, age group and sex.}}
+\end{table}
+
+\textbf{When is the binomial reasonable?} The binary outcome and the fixed n hold. Independence is doubtful because the participants are volunteers rather than a random sample. A common p does \textbf{not} hold: P(slow) is 0.48 in impaired and 0.145 in normally cognitive participants, and 0.39 at age 75+ against 0.19 at 65-74 (Table 9). Sampling is also without replacement from a finite sample: for random subsets of size 185 the simulated variance is 27.0 against 34.7 for the binomial (factor 0.77), for size 50 it is 9.07 against 9.39, and for size 20 it is 3.59 against 3.76 (Table 8, Figure 5). So the binomial is a good approximation for small random subsamples (n up to about 50) of a homogeneous group, and it overstates the variability for large subsets of this finite sample or for groups mixing people with very different p.
+
+\section*{7. Continuous variables and the normal distribution (task 6 and C.2)}
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.50cm}|>{\raggedright\arraybackslash}p{3.20cm}|>{\raggedright\arraybackslash}p{3.20cm}|>{\raggedright\arraybackslash}p{3.60cm}|}
+\hline
+\rowcolor{hdr}\textbf{statistic} & \textbf{Frontal thickness (mm)} & \textbf{TRAILB (s)} & \textbf{log10 TRAILB (log10 s)} \\ \hline
+n & 861 & 798 & 798 \\ \hline
+mean & 2.379 & 102.337 & 1.949 \\ \hline
+SD & 0.124 & 63.512 & 0.216 \\ \hline
+variance & 0.015 & 4033.754 & 0.047 \\ \hline
+median & 2.387 & 82 & 1.914 \\ \hline
+min & 1.035 & 28 & 1.447 \\ \hline
+max & 2.798 & 300 & 2.477 \\ \hline
+skewness & -2.519 & 1.968 & 0.774 \\ \hline
+excess kurtosis & 22.673 & 3.398 & 0.364 \\ \hline
+within 1 SD (normal 68.3\%) & 76.887 & 87.469 & 72.18 \\ \hline
+within 2 SD (95.4\%) & 96.864 & 92.607 & 92.231 \\ \hline
+within 3 SD (99.7\%) & 99.187 & 94.11 & 100 \\ \hline
+Tukey outliers & 16 & 69 & 49 \\ \hline
+robust SD (IQR/1.349) & 0.101 & 37.62 & 0.19 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 10. Distribution of frontal thickness, TRAILB and log10 TRAILB (sample A; SD and variance use n-1).}}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=16.5cm]{../../figures/p2_fig6_normality.png}\par\smallskip
+{\small\textit{Figure 6. Histogram with a fitted normal curve (top) and normal Q-Q plot (bottom). In panel (a) the dashed curve uses the median and IQR/1.349.}}
+\end{figure}
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{5.00cm}|>{\raggedright\arraybackslash}p{2.50cm}|>{\raggedright\arraybackslash}p{3.20cm}|>{\raggedright\arraybackslash}p{4.20cm}|}
+\hline
+\rowcolor{hdr}\textbf{probability} & \textbf{empirical} & \textbf{normal, raw scale} & \textbf{normal, robust / log10 scale} \\ \hline
+P(FRONTAL\_\allowbreak{}THK $<$ 2.20 mm) & 0.05 & 0.073 & 0.033 \\ \hline
+P(FRONTAL\_\allowbreak{}THK $<$ 1.90 mm) & 0.004 & 0 & 0 \\ \hline
+P(TRAILB $>$ 150 s) & 0.139 & 0.227 & 0.147 \\ \hline
+P(TRAILB $>$ 200 s) & 0.085 & 0.062 & 0.052 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 11. Probabilities from the data compared with normal approximations.}}
+\end{table}
+
+\textbf{Frontal thickness} (the MRI variable): mean 2.379 mm, SD 0.124, skewness -2.52 and excess kurtosis 22.7; 76.9\% of the values lie within 1 SD (68.3\% expected for a normal) and 96.9\% within 2 SD. The centre is close to normal and the Q-Q plot follows the line except for a few very thin values (16 Tukey outliers, minimum 1.04 mm), which inflate the SD and the kurtosis. A normal curve based on the median and IQR/1.349 (SD 0.101) fits the bulk better. The approximation is acceptable for central probabilities (P(thickness $<$ 2.20): 0.050 empirical, 0.073 normal, 0.033 robust normal) but fails in the extreme tail (P $<$ 1.90: 0.0035 against 0.0001).
+
+\textbf{TRAILB} (the cognitive score): skewness 1.97, excess kurtosis 3.4 and a pile-up of 46 values at the 300 s limit; only 87.5\% of the values lie within 1 SD and the Q-Q plot bends strongly. A normal approximation on the raw scale is not appropriate (P(TRAILB $>$ 150 s): 0.139 empirical, 0.227 raw normal, 0.147 normal on the log10 scale). After a log10 transformation the shape is much better (skewness 0.77, Q-Q correlation 0.973) but still right-skewed and capped. A normality test would reject normality for almost any real variable with 800 or more observations and says nothing about the size of the approximation error, so we judged the fit with plots and probabilities.
+
+\section*{8. Expectation and variance (task 7)}
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.20cm}|>{\raggedright\arraybackslash}p{1.80cm}|>{\raggedright\arraybackslash}p{2.00cm}|>{\raggedright\arraybackslash}p{2.20cm}|>{\raggedright\arraybackslash}p{2.00cm}|>{\raggedright\arraybackslash}p{2.80cm}|}
+\hline
+\rowcolor{hdr}\textbf{variable} & \textbf{unit} & \textbf{E} & \textbf{Var} & \textbf{SD} & \textbf{unit of Var} \\ \hline
+X = TRAILB & s & 102.3371 & 4033.7545 & 63.5118 & s\textasciicircum{}2 \\ \hline
+Y = FRONTAL\_\allowbreak{}THK & mm & 2.3794 & 0.0153 & 0.1236 & mm\textasciicircum{}2 \\ \hline
+log10 TRAILB & log10 s & 1.9495 & 0.0467 & 0.216 & log10(s)\textasciicircum{}2 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 12. Expectation, variance and standard deviation (sample variance, n-1). TRAILB in s, thickness in mm.}}
+\end{table}
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.00cm}|>{\raggedright\arraybackslash}p{3.50cm}|>{\raggedright\arraybackslash}p{3.50cm}|}
+\hline
+\rowcolor{hdr}\textbf{event} & \textbf{p = E[indicator]} & \textbf{Var = p(1-p)} \\ \hline
+alone & 0.2265 & 0.1752 \\ \hline
+slow & 0.2506 & 0.1878 \\ \hline
+thin & 0.2485 & 0.1868 \\ \hline
+impaired & 0.3449 & 0.226 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 13. Expectation and variance of the indicator of each event (E = p, Var = p(1-p)).}}
+\end{table}
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.20cm}|>{\raggedright\arraybackslash}p{1.20cm}|>{\raggedright\arraybackslash}p{1.80cm}|>{\raggedright\arraybackslash}p{2.00cm}|>{\raggedright\arraybackslash}p{2.20cm}|>{\raggedright\arraybackslash}p{1.80cm}|>{\raggedright\arraybackslash}p{2.00cm}|}
+\hline
+\rowcolor{hdr}\textbf{LIV\_\allowbreak{}grp} & \textbf{n} & \textbf{n\_\allowbreak{}TRAILB} & \textbf{E\_\allowbreak{}TRAILB} & \textbf{Var\_\allowbreak{}TRAILB} & \textbf{E\_\allowbreak{}THK} & \textbf{Var\_\allowbreak{}THK} \\ \hline
+Alone & 195 & 185 & 100.4757 & 3548.229 & 2.3842 & 0.0112 \\ \hline
+Spouse/partner & 574 & 529 & 101.189 & 4252.8316 & 2.376 & 0.0175 \\ \hline
+Relative/friend & 56 & 50 & 117.46 & 4748.131 & 2.3966 & 0.0081 \\ \hline
+Group & 36 & 34 & 108.0882 & 2120.5071 & 2.3811 & 0.0135 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 14. Conditional expectation and variance of TRAILB and thickness by living situation.}}
+\end{table}
+
+The expected TRAILB time is about 102.3 s with variance 4033.8 s\textsuperscript{2} (SD 63.5 s); the expected frontal thickness is 2.379 mm with variance 0.0153 mm\textsuperscript{2} (SD 0.124 mm). Variances are in squared units, so the SD is easier to interpret; relative to its mean, TRAILB varies much more (SD/mean = 62\%) than thickness (5\%). Computing E[X] = sum x p(x) and Var(X) = E[X\textsuperscript{2}] - (E[X])\textsuperscript{2} from the empirical distribution of whole-second TRAILB values gives the same numbers as the sample mean and (population) variance. By living situation E[TRAILB] is 100.5 s (alone), 101.2 s (spouse/partner), 117.5 s (relative/friend) and 108.1 s (group), while the mean thickness is 2.384, 2.376, 2.397 and 2.381 mm: practically identical. The variances differ between groups (for example 4253 s\textsuperscript{2} for spouse/partner and 2121 s\textsuperscript{2} for the group), but the small groups make them imprecise.
+
+\section*{9. Two random variables and covariance (task 8 and C.4)}
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{7.20cm}|>{\raggedright\arraybackslash}p{1.50cm}|>{\raggedright\arraybackslash}p{2.20cm}|>{\raggedright\arraybackslash}p{3.00cm}|}
+\hline
+\rowcolor{hdr}\textbf{pair} & \textbf{n} & \textbf{value} & \textbf{unit} \\ \hline
+Cov(thickness, TRAILB) & 798 & -1.1137 & mm x s \\ \hline
+Cov(thickness, log10 TRAILB) & 798 & -0.0036 & mm x log10 s \\ \hline
+Pearson r (descriptive) & 798 & -0.1432 & - \\ \hline
+Spearman rho (descriptive) & 798 & -0.0987 & - \\ \hline
+Cov excluding 2 thickness values $<$ 1.5 mm (check only) & 796 & -1.0031 & mm x s \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 15. Covariance and descriptive correlations between frontal thickness and TRAILB (participants with both).}}
+\end{table}
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.00cm}|>{\raggedright\arraybackslash}p{1.50cm}|>{\raggedright\arraybackslash}p{3.00cm}|>{\raggedright\arraybackslash}p{3.00cm}|>{\raggedright\arraybackslash}p{3.00cm}|}
+\hline
+\rowcolor{hdr}\textbf{thk\_\allowbreak{}quartile} & \textbf{n} & \textbf{mean\_\allowbreak{}thickness} & \textbf{mean\_\allowbreak{}TRAILB} & \textbf{median\_\allowbreak{}TRAILB} \\ \hline
+Q1 (thinnest) & 201 & 2.237 & 113.433 & 87 \\ \hline
+Q2 & 198 & 2.355 & 106.551 & 84 \\ \hline
+Q3 & 200 & 2.422 & 98.015 & 82.5 \\ \hline
+Q4 (thickest) & 199 & 2.512 & 91.281 & 77 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 16. Mean and median TRAILB within quartiles of frontal thickness.}}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=16.0cm]{../../figures/p2_fig7_scatter_covariance.png}\par\smallskip
+{\small\textit{Figure 7. TRAILB (raw and log10) against frontal thickness with the mean within each thickness quartile; descriptive, not causal.}}
+\end{figure}
+
+Cov(thickness, TRAILB) = -1.11 mm x s (n = 798). The sign is negative: thicker frontal cortex goes with shorter (better) TRAILB times in this sample. The value depends on the units; the descriptive correlations are r = -0.14 (Pearson) and rho = -0.10 (Spearman), a weak association. Mean TRAILB falls from 113.4 s in the thinnest quartile of thickness to 106.6, 98.0 and 91.3 s in the thickest (medians 87, 84, 82.5 and 77 s), so the direction is consistent. Leaving out the two implausibly thin values (a check, not a deletion) changes the covariance only to -1.00 mm x s. This is an association in observational data, not evidence of causation: age, education or disease could affect both measures, which is why adjustment is needed in Phase 4.
+
+\section*{10. Bayes' theorem (task 9)}
+
+Treat a binary measurement as a test for impairment (D = not normal cognition): T1 = slow TRAILB (UDS) and T2 = thin frontal cortex (MRI). With prior P(D), sensitivity P(T $\vert$ D) and specificity P(not T $\vert$ not D): P(T) = P(T$\vert$D)P(D) + P(T$\vert$not D)P(not D) and P(D $\vert$ T) = P(T$\vert$D) P(D) / P(T). The result was checked against the direct count in the data.
+
+\begin{table}[H]\centering
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{6.50cm}|>{\raggedright\arraybackslash}p{4.20cm}|>{\raggedright\arraybackslash}p{4.50cm}|}
+\hline
+\rowcolor{hdr}\textbf{quantity} & \textbf{slow TRAILB (UDS)} & \textbf{thin frontal cortex (MRI)} \\ \hline
+n & 798 & 861 \\ \hline
+prior P(D) & 0.3158 & 0.3449 \\ \hline
+sensitivity P(T$\vert$D) & 0.4802 & 0.2929 \\ \hline
+specificity P(not T$\vert$not D) & 0.8553 & 0.7748 \\ \hline
+P(T) & 0.2506 & 0.2485 \\ \hline
+posterior P(D$\vert$T) & 0.605 & 0.4065 \\ \hline
+P(D$\vert$not T) & 0.2191 & 0.3246 \\ \hline
+positive likelihood ratio & 3.3186 & 1.3009 \\ \hline
+prior odds & 0.4615 & 0.5266 \\ \hline
+posterior odds = prior odds x LR & 1.5316 & 0.685 \\ \hline
+\end{tabular}}
+\par\smallskip
+{\small\textit{Table 17. Bayes' theorem for the two tests of impairment.}}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=11.5cm]{../../figures/p2_fig8_bayes.png}\par\smallskip
+{\small\textit{Figure 8. Prior probability of impairment and the posterior probability after a positive or a negative result.}}
+\end{figure}
+
+Treating slow TRAILB as a test: prior P(impaired) = 0.316, sensitivity 0.480, specificity 0.855 and P(slow) = 0.251; by Bayes P(impaired $\vert$ slow) = 0.480 x 0.316 / 0.251 = 0.605, and P(impaired $\vert$ not slow) = 0.219 (the positive likelihood ratio is 3.32, which multiplies the prior odds 0.46 into posterior odds 1.53). For a thin frontal cortex (MRI): prior 0.345, sensitivity 0.293, specificity 0.775 and P(thin) = 0.249, giving a posterior of 0.407, and 0.325 without a thin cortex (likelihood ratio 1.30). A slow TRAILB therefore changes the probability of impairment much more than a thin cortex does. These numbers describe this volunteer sample (the prior depends on how participants were selected) and are not a measure of diagnostic accuracy; the diagnosis (\texttt{NACCUDSD}) is a clinical judgment that can itself reflect cognitive testing.
+
+\section*{11. Summary, limitations and link to Phase 3}
+
+\textbf{What the probabilities say.} (i) Living alone is not clearly related to a slow TRAILB or to a thin cortex in this sample (ratios 0.88 and 1.03, conditional probabilities within a few points of the overall values); the small groups (relative/friend, group) have higher probabilities of a slow TRAILB but are too small to judge. (ii) A thin frontal cortex goes with a higher probability of a slow TRAILB (31.9\% against 22.9\%) and of impairment (40.7\% against 32.5\%), and thickness and TRAILB have a weak negative covariance (-1.11 mm x s). (iii) A slow TRAILB is strongly related to impairment (posterior 0.605 against 0.219) and is much more informative than a thin cortex. (iv) TRAILB is far from normal and capped at 300 s, which matters for Phases 3-4; frontal thickness is nearly normal except for a few implausibly thin values.
+
+\textbf{Limitations.} The sample is a non-random set of volunteers with MRI, so probabilities are relative frequencies in this sample, not population probabilities. The visit represented by each record is unknown. TRAILB is unavailable for 7\% of sample A (more often in dementia) and non-integer values are suspected imputation. Thresholds based on sample quartiles are data-dependent (although group-blind). Age, sex, education and diagnosis are not adjusted for here. No intracranial volume is available, and a few thickness values are implausibly small. Associations are not causal.
+
+\textbf{Link to Phase 3.} The primary contrast (alone against spouse/partner) will be tested with confidence intervals, effect sizes and tests; the events defined here are descriptive summaries and are not used to choose the confirmatory hypotheses, which were fixed in the project card.
+
+\section*{12. Reproducibility}
+
+All numbers, tables and figures are produced by \texttt{src/run\_\allowbreak{}phase2.py} (same code as \texttt{notebooks/phase2\_\allowbreak{}analysis.ipynb}) from the two CSV files in \texttt{data/}; this report is built from the tables in \texttt{reports/phase2/tables/} and the figures in \texttt{figures/} by \texttt{src/build\_\allowbreak{}report\_\allowbreak{}phase2.py}. The only random step (subsamples in Section 6) uses the fixed seed 1405.
+
+\end{document}

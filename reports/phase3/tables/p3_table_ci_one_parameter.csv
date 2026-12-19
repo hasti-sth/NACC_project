@@ -1,0 +1,6 @@
+quantity,method,n,estimate,se,lo,hi,wald_lo,wald_hi,CI half-width / estimate (%)
+Mean frontal thickness (mm),t interval,861,2.3794,0.0042,2.3711,2.3877,,,0.3475
+Geometric mean TRAILB (s) [back-transformed from log10],t interval on log10 scale,798,89.0168,,85.9924,92.1475,,,3.4572
+Arithmetic mean TRAILB (s),"t interval (skewed data, see Step 7)",798,102.3371,2.2483,97.9238,106.7504,,,4.3125
+Proportion with cognitive impairment,Wilson interval,861,0.3449,0.0162,0.3139,0.3773,0.3132,0.3767,9.1865
+Proportion living alone,Wilson interval,861,0.2265,0.0143,0.1998,0.2556,0.1985,0.2544,12.3288

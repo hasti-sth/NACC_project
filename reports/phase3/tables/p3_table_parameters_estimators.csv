@@ -1,0 +1,9 @@
+parameter (population quantity),estimator (sample statistic),estimate (analysis scale),estimate (original scale / ratio)
+"mu_T: mean of log10 TRAILB (geometric mean = 10^mu_T, seconds)",sample mean of log10 TRAILB,1.9495,89.0168
+mu_Y: mean frontal cortical thickness (mm),sample mean,2.3794,2.3794
+pi_imp: proportion with cognitive impairment (NACCUDSD not 1),sample proportion,0.3449,0.3449
+pi_alone: proportion living alone,sample proportion,0.2265,0.2265
+Delta_T = mu_T(alone) - mu_T(spouse/partner),difference of sample means of log10 TRAILB,0.0081,1.0187
+Delta_Y = mu_Y(alone) - mu_Y(spouse/partner) (mm),difference of sample means,0.0082,0.0082
+pi_slow(alone) - pi_slow(spouse/partner),difference of sample proportions,-0.0166,-0.0166
+rho_S: Spearman correlation of thickness and TRAILB,sample Spearman correlation,-0.0987,-0.0987

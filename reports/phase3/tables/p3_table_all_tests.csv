@@ -1,0 +1,10 @@
+id,family,H0,H1,test,statistic,df,p (raw),effect size,effect,effect CI low,effect CI high,sensitivity test,p (sensitivity),"p (Holm, 9 tests)",decision (raw p < 0.05),decision (Holm)
+T1,primary,mean log10 TRAILB equal (alone vs spouse/partner),not equal,Welch t,0.45544,351.09422,0.64907,Hedges g (log10 TRAILB),0.0371,-0.13032,0.20453,Mann-Whitney U,0.36832,1.0,do not reject H0,do not reject H0
+T2,primary,mean frontal thickness equal (alone vs spouse/partner),not equal,Welch t,0.87699,415.8371,0.381,Hedges g (thickness),0.06508,-0.09741,0.22757,Yuen trimmed-mean t (10%),0.73911,1.0,do not reject H0,do not reject H0
+T3,secondary,P(slow TRAILB) equal (alone vs spouse/partner),not equal,two-proportion z,-0.45811,,0.64688,Cohen h,-0.03937,,,Fisher exact,0.68732,1.0,do not reject H0,do not reject H0
+T4,multimodal (C.3),mean thickness equal (normal cognition vs impaired),not equal,Welch t,3.73689,431.9163,0.00021,Hedges g (thickness),0.30362,0.16237,0.44487,Mann-Whitney U,0.00206,0.00148,reject H0,reject H0
+T5,multimodal (C.3),mean log10 TRAILB equal (thin vs not thin cortex),not equal,Welch t,2.19424,286.3465,0.02902,Hedges g (log10 TRAILB),0.19544,0.03255,0.35833,Mann-Whitney U,0.08092,0.17413,reject H0,do not reject H0
+T6,ANOVA,all group means equal,at least one group mean differs,one-way ANOVA,0.60501,,0.61186,eta-squared,0.00211,,,Kruskal-Wallis,0.65848,1.0,do not reject H0,do not reject H0
+T7,ANOVA,all group means equal,at least one group mean differs,one-way ANOVA,2.24298,,0.08193,eta-squared,0.0084,,,Kruskal-Wallis,0.01689,0.40963,do not reject H0,do not reject H0
+T8,ANOVA (C.4),all group means equal,at least one group mean differs,one-way ANOVA,13.13928,,0.0,eta-squared,0.02992,,,Kruskal-Wallis,4e-05,2e-05,reject H0,reject H0
+T9,ANOVA (C.4),all group means equal,at least one group mean differs,one-way ANOVA,126.09736,,0.0,eta-squared,0.24222,,,Kruskal-Wallis,0.0,0.0,reject H0,reject H0

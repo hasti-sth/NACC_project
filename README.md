@@ -6,9 +6,9 @@ See [`PROJECT_CARD.md`](PROJECT_CARD.md) for the full statistical framework.
 ## Status
 | Phase | Status | Deliverable |
 |---|---|---|
-| 1 Study, data, descriptive statistics | done | `reports/phase1/phase1_report.pdf`, tag `phase-1` |
-| 2 Probability | - | |
-| 3 Inference | - | |
+| 1 Study, data, descriptive statistics | done | `reports/phase1_report.pdf`, tag `phase-1` |
+| 2 Probability | done | `reports/phase2.pdf`, tag `phase-2` |
+| 3 Sampling, estimation, inference | done | `reports/phase3.pdf`, tag `phase-3` |
 | 4 Regression | - | |
 | 5 Robustness and final report | - | |
 
@@ -17,37 +17,39 @@ See [`PROJECT_CARD.md`](PROJECT_CARD.md) for the full statistical framework.
 README.md
 PROJECT_CARD.md
 requirements.txt / environment.yml
-data/                 # raw CSVs are NOT in Git (see data/README.md)
+data/                       # raw CSVs are NOT in Git (see data/README.md)
 src/
-  run_phase1.py       # full Phase 1 pipeline: tables + figures
-    # builds the Phase 1 PDF from tables + figures
-    # builds reports/phase1/phase1_report.tex (same content, LaTeX)
+  run_phase1.py             # Phase 1 pipeline: tables + figures
+  build_report.py           # builds the Phase 1 PDF
+  build_latex.py            # builds the Phase 1 LaTeX report
+  run_phase2.py             # Phase 2 pipeline (probability; seed 1405)
+  build_report_phase2.py    # builds the Phase 2 LaTeX report
+  run_phase3.py             # Phase 3 pipeline (inference; seed 1405)
+  build_report_phase3.py    # builds the Phase 3 LaTeX report
 notebooks/
-  phase1_analysis.ipynb   # same analysis as run_phase1.py, step by step
-figures/              # fig1-fig13 (PNG)
-reports/phase1/
-  phase1_report.pdf
-  tables/             # all CSV tables + key_numbers.json
+  phase1_analysis.ipynb
+  phase2_analysis.ipynb
+  phase3_analysis.ipynb     # each notebook = same analysis as its run_phaseN.py
+figures/                    # fig1-fig13 (Phase 1), p2_fig1-8, p3_fig1-5
+reports/
+  phase1_report.pdf, phase2.pdf, phase3.pdf
+  phase1/ phase2/ phase3/   # tables/ (CSV) and LaTeX sources
 ```
 
-## Reproducing Phase 1
-1. Put the three delivered CSV files in `data/` (see `data/README.md`).
-2. `pip install -r requirements.txt`  (or `conda env create -f environment.yml`)
-3. `python src/run_phase1.py`  -> writes `figures/*.png` and `reports/phase1/tables/*`
-4. open `notebooks/phase1_analysis.ipynb` and run all cells
-5. LaTeX version: `reports/phase1  Figures are read from `../../figures/`.
+## Reproducing the analyses
+1. Put the delivered CSV files in `data/` (see `data/README.md`).
+2. `pip install -r requirements.txt` (or `conda env create -f environment.yml`); SciPy >= 1.10 is needed for Phase 3 (`scipy.stats.bootstrap`, `tukey_hsd`, `alexandergovern`).
+3. Run each phase from the repository root:
 
-No random numbers are used in Phase 1, so results are identical on every run.
+| Phase | Analysis | Report (LaTeX) | Output |
+|---|---|---|---|
+| 1 | `python src/run_phase1.py` | `python src/build_report.py` (PDF) or `python src/build_latex.py` | `reports/phase1/tables/`, `figures/fig*.png` |
+| 2 | `python src/run_phase2.py` | `python src/build_report_phase2.py` | `reports/phase2/tables/`, `figures/p2_fig*.png` |
+| 3 | `python src/run_phase3.py` | `python src/build_report_phase3.py` | `reports/phase3/tables/`, `figures/p3_fig*.png` |
+
+For the LaTeX reports: `cd reports/phaseN && pdflatex phaseN_report.tex` (twice); figures are read from `../../figures/`. Each notebook (`notebooks/phaseN_analysis.ipynb`) can be run top to bottom instead of the script.
+
+Randomness: Phase 1 has none. Phase 2 (random subsets) and Phase 3 (5,000 simulated samples, 10,000 bootstrap resamples) use the fixed seed 1405, so results are identical on every run.
 
 ## Tags
 `phase-1`, `phase-2`, `phase-3`, `phase-4`, `final-5-phase`
-
-
-## Phase 2: probability 
-| Phase | Status | Deliverable |
-|---|---|---|
-| 2 Probability | done | `reports/phase2.pdf`, tag `phase-2` |
-
-Reproduce: place the CSV files in `data/`, then
-1. `python src/run_phase2.py`  -> `figures/p2_fig*.png`, `reports/phase2/tables/p2_*.csv` (fixed seed 1405)
-2. `cd reports/phase2`  -> `phase2_report.pdf` (copy to `reports/phase2.pdf`)

@@ -1,0 +1,5 @@
+id,comparison,n1,n2,mean1,mean2,difference,SE,Welch df,95% CI low,95% CI high,ratio of geometric means,ratio CI low,ratio CI high
+T1,log10 TRAILB: alone - spouse/partner,185,529,1.9488,1.9407,0.0081,0.0177,351.0942,-0.0267,0.0429,1.0187,0.9403,1.1037
+T2,Frontal thickness (mm): alone - spouse/partner,195,574,2.3842,2.376,0.0082,0.0094,415.8371,-0.0102,0.0266,,,
+T4,Frontal thickness (mm): normal cognition - impaired (C.3),564,297,2.3922,2.355,0.0372,0.01,431.9163,0.0176,0.0568,,,
+T5,log10 TRAILB: thin - not thin frontal cortex (C.3),191,607,1.9815,1.9394,0.0421,0.0192,286.3465,0.0043,0.0799,1.1019,1.01,1.2021
